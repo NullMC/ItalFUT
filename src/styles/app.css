@@ -717,3 +717,14 @@
   .text-link { min-height: 40px; }
   .nav-wrap .brand { padding-block: 7px; }
 }
+
+/* Superadmin: public link of a tournament (detail dialog) */
+.admin-site-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 16px; margin-bottom: 16px; border-radius: 16px;
+  background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
+.admin-site-link > div { display: grid; gap: 2px; min-width: 0; }
+.admin-site-link b { font-size: .8rem; font-weight: 650; color: var(--ink-2); }
+.admin-site-link__url { color: var(--accent-text); font-weight: 600; overflow-wrap: anywhere; }
+.admin-site-link small { color: var(--ink-2); font-size: .8rem; }
+/* Stacked rows with many actions (e.g. tournaments, profiles): actions get their own line instead of covering the name. */
+.data-card.is-stacked .data-table td.data-table__actions:has(.row-actions > :nth-child(4)) { position: static; grid-column: 1 / -1; justify-self: end; }
+.data-card.is-stacked tr:has(.row-actions > :nth-child(4)) td.is-primary { padding-right: 0; }

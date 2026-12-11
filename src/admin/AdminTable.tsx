@@ -6,13 +6,18 @@ import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
 import KeyRoundedIcon from '@mui/icons-material/KeyRounded';
 import VisibilityRoundedIcon from '@mui/icons-material/VisibilityRounded';
 import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
+import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
+import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
 import { removeMedia, removeTenantMedia } from '../lib/media';
 import { DataTable } from '../components/DataTable';
 import { client, friendlyError } from '../lib/supabase';
 import { checkPassword } from '../lib/validation';
+import { SITE_URL } from '../lib/seo';
 import { columnLabel, enumValues, HIDDEN_IN_FORM, isLongText, recordLabel, TABLES, valueLabel, type AdminColumn, type AdminRow, type AdminSchema } from './adminConfig';
 
 const PAGE = 25;
+/** Public address of a tournament (tenants table): https://italfut.it/t/<slug>. */
+const publicUrl = (row: AdminRow) => row.slug ? SITE_URL + '/t/' + encodeURIComponent(String(row.slug)) : '';
 type Names = Record<string, Map<string, string>>;
 
 function inputKind(column: AdminColumn) {
@@ -211,6 +216,14 @@ export function AdminTable({ table, schema }: { table: string; schema: AdminSche
       slotProps={{ inputLabel: kind === 'datetime' || kind === 'date' ? { shrink: true } : undefined }} />;
   };
 
+  const copyLink = async (row: AdminRow) => {
+    const url = publicUrl(row);
+    try { await navigator.clipboard.writeText(url); setNotice('Link copiato: ' + url); }
+    catch { setNotice('Link del sito pubblico: ' + url); }
+  };
+  const siteNote = (row: AdminRow) => row.status === 'active' ? 'Online: il link funziona per tutti.'
+    : 'Non ancora pubblico: finché il torneo non è attivo, il link funziona solo per lo staff del torneo.';
+
   return <section className="admin-table" aria-labelledby="admin-table-title">
     <header className="ws-head">
       <div className="ws-head__text"><h1 id="admin-table-title">{meta.label}</h1>{meta.hint && <p>{meta.hint}</p>}</div>
@@ -227,6 +240,12 @@ export function AdminTable({ table, schema }: { table: string; schema: AdminSche
       columns={display.map((column, index) => ({ key: column, title: columnLabel(column, table), primary: index === 0, render: (row: AdminRow) => cell(column, row[column]) }))}
       actions={row => <span className="row-actions">
         <IconButton size="small" aria-label="Dettagli" onClick={() => setViewing(row)}><VisibilityRoundedIcon fontSize="small" /></IconButton>
+        {table === 'tenants' && publicUrl(row) && <>
+          <Tooltip title={row.status === 'active' ? 'Apri sito pubblico' : 'Apri sito (visibile solo allo staff finché è in bozza)'}>
+            <IconButton size="small" component="a" href={publicUrl(row)} target="_blank" rel="noopener noreferrer" aria-label={'Apri il sito pubblico di ' + recordLabel(table, row)}><OpenInNewRoundedIcon fontSize="small" /></IconButton>
+          </Tooltip>
+          <Tooltip title="Copia link"><IconButton size="small" aria-label={'Copia il link del sito di ' + recordLabel(table, row)} onClick={() => void copyLink(row)}><ContentCopyRoundedIcon fontSize="small" /></IconButton></Tooltip>
+        </>}
         {table === 'profiles' && <IconButton size="small" aria-label={'Imposta password per ' + recordLabel(table, row)} onClick={() => { setPasswordFor(row); setNewPassword(''); setFormError(''); }}><KeyRoundedIcon fontSize="small" /></IconButton>}
         {!meta.readOnly && !meta.noEdit && <IconButton size="small" aria-label="Modifica" onClick={() => openForm(row)}><EditOutlinedIcon fontSize="small" /></IconButton>}
         {!meta.readOnly && <IconButton size="small" color="error" aria-label="Elimina" onClick={() => setToDelete(row)}><DeleteOutlineRoundedIcon fontSize="small" /></IconButton>}
@@ -246,6 +265,13 @@ export function AdminTable({ table, schema }: { table: string; schema: AdminSche
     <Dialog open={Boolean(viewing)} onClose={() => setViewing(null)} fullWidth maxWidth="md" aria-labelledby="admin-view-title">
       <DialogTitle id="admin-view-title">Dettagli · {viewing ? recordLabel(table, viewing, names) : ''}</DialogTitle>
       <DialogContent>
+        {table === 'tenants' && viewing && publicUrl(viewing) && <div className="admin-site-link">
+          <div><b>Sito pubblico</b><a className="admin-site-link__url" href={publicUrl(viewing)} target="_blank" rel="noopener noreferrer">{publicUrl(viewing)}</a><small>{siteNote(viewing)}</small></div>
+          <Stack direction="row" gap={1} flexWrap="wrap">
+            <Button size="small" variant="outlined" startIcon={<ContentCopyRoundedIcon />} onClick={() => void copyLink(viewing)}>Copia link</Button>
+            <Button size="small" variant="contained" startIcon={<OpenInNewRoundedIcon />} component="a" href={publicUrl(viewing)} target="_blank" rel="noopener noreferrer">Apri sito</Button>
+          </Stack>
+        </div>}
         <dl className="admin-detail">{viewing && def.columns.map(column => <div key={column.name}>
           <dt>{columnLabel(column.name, table)}</dt>
           <dd>{typeof viewing[column.name] === 'object' && viewing[column.name] !== null ? <pre>{JSON.stringify(viewing[column.name], null, 2)}</pre> : cell(column.name, viewing[column.name])}</dd>
