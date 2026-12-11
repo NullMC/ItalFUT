@@ -21,6 +21,7 @@ Esegui, in quest’ordine, i file non ancora applicati:
 6. `supabase/migrations/202611090001_event_tournaments.sql` (tornei di un giorno gratuiti: **obbligatoria** con il codice attuale, la console legge le colonne `kind`, `event_date`, `published_at`)
 7. `supabase/migrations/202611100001_promotion_codes.sql` (codici sconto Stripe: sconto registrato su ogni pagamento)
 8. `supabase/migrations/202611110001_organizer_contacts.sql` (recapiti degli organizzatori: nome, email, telefono; obbligatori per creare un torneo o pagare)
+9. `supabase/migrations/202612110001_notifications.sql` (notifiche in-app per superadmin, proprietari e admin dei tornei: azioni in sospeso calcolate dai dati, nessuna email)
 
 Sono rieseguibili senza errori.
 

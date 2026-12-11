@@ -239,7 +239,7 @@ export function AccountSettings() {
         </div>
       </section>
 
-      <section className="panel glass" aria-labelledby="requests-title">
+      <section className="panel glass" aria-labelledby="requests-title" id="richieste">
         <h2 id="requests-title">Le tue richieste</h2>
         <p className="muted">Richieste di assistenza o privacy inviate dalla pagina <RouterLink to="/contatti">Contatti</RouterLink>. Le risposte compaiono qui.</p>
         {requests.length ? <ul className="rows">{requests.map(request => <li className="row row--request" key={request.id}>

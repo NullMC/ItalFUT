@@ -5,6 +5,7 @@ import { CircularProgress, Drawer, IconButton } from '@mui/material';
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
 import { roleHome, useAuth } from '../auth/AuthProvider';
 import { displayName, RoleBadge, roleLinks, UserAvatar, UserMenu } from './UserMenu';
+import { NotificationBell } from './NotificationBell';
 import { ThemeToggle } from './ThemeToggle';
 import { useCookiePreferences } from './CookieNotice';
 import { madeBy } from '../config/legal';
@@ -113,6 +114,7 @@ export function SiteLayout() {
         </nav>}
         <div className="nav__actions">
           <ThemeToggle />
+          {signedIn && <NotificationBell />}
           {signedIn ? <UserMenu /> : <>
             <RouterLink to="/accesso" className="nav__login">Accedi</RouterLink>
             <RouterLink to="/configura?formato=giornata" className="btn btn--primary btn--sm nav__cta">Crea un torneo<ArrowForwardRoundedIcon /></RouterLink>

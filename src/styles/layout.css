@@ -164,3 +164,34 @@
 .made-by:hover svg { transform: scale(1.25); }
 @media (prefers-reduced-motion: no-preference) { .made-by svg { animation: heartbeat 2.4s ease-in-out infinite; } }
 @keyframes heartbeat { 0%, 60%, 100% { transform: scale(1); } 30% { transform: scale(1.18); } 40% { transform: scale(.96); } }
+
+/* Notifications (NotificationBell.tsx) */
+.notif-bell.MuiIconButton-root { width: 42px; height: 42px; flex: none; border-radius: 999px; color: var(--ink); }
+.notif-bell.is-urgent.MuiIconButton-root { color: var(--warning); }
+.notif-bell__badge.MuiBadge-badge { background: var(--accent); color: var(--accent-ink); font-weight: 750; font-size: .7rem; min-width: 19px; height: 19px; padding: 0 5px; box-shadow: 0 0 0 2px var(--bg); }
+.notif-bell__badge.is-urgent.MuiBadge-badge { background: var(--warning); color: #1a0d07; }
+.notif-bell__badge.MuiBadge-dot { min-width: 10px; height: 10px; padding: 0; }
+.notif-panel.MuiPaper-root { background: var(--surface-solid); width: min(410px, calc(100vw - 24px)); max-height: min(560px, calc(100vh - 110px)); border-radius: 22px; margin-top: 10px; display: flex; flex-direction: column; overflow: hidden; }
+.notif-panel__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.notif-panel__head b { font-size: 1rem; font-weight: 650; }
+.notif-panel__head span { font-size: .8rem; color: var(--ink-2); }
+.notif-panel__empty { display: flex; align-items: center; gap: 12px; padding: 22px 18px; color: var(--ink-2); font-size: .9rem; margin: 0; }
+.notif-panel__empty svg { color: var(--ok); flex: none; }
+.notif-list { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
+.notif { display: grid; grid-template-columns: 36px minmax(0, 1fr) 18px; gap: 12px; align-items: start; padding: 12px; border-radius: 16px; color: var(--ink); text-decoration: none; transition: background-color .15s ease; }
+.notif:hover, .notif:focus-visible { background: var(--surface-hover); }
+.notif:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.notif + .notif, .notif-list li + li .notif { border-top: 0; }
+.notif__icon { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-hover); color: var(--ink-2); }
+.notif__icon svg { width: 20px; height: 20px; }
+.notif.is-action .notif__icon { background: var(--accent-soft); color: var(--accent-text); }
+.notif.is-urgent .notif__icon { background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); }
+.notif__text { display: grid; gap: 3px; min-width: 0; }
+.notif__meta { font-size: .72rem; color: var(--ink-3); display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px; }
+.notif__meta em { font-style: normal; font-weight: 650; color: var(--ink-2); }
+.notif.is-urgent .notif__meta em { color: var(--warning); }
+.notif__new { font-style: normal; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: .66rem; font-weight: 750; }
+.notif__text b { font-size: .92rem; font-weight: 640; line-height: 1.3; }
+.notif__text small { font-size: .82rem; color: var(--ink-2); line-height: 1.4; overflow-wrap: anywhere; }
+.notif__go { color: var(--ink-3); margin-top: 8px; font-size: 18px !important; }
+@media (max-width: 420px) { .nav__actions { gap: 4px; } .notif-bell.MuiIconButton-root { width: 38px; height: 38px; } }
